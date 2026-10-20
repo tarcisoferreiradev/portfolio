@@ -290,7 +290,7 @@ const allProjects = [
         description:
             'Experiência imersiva em WebGL com estética Dark Luxury. Shaders customizados, física dinâmica e pós-processamento de alta fidelidade.',
         image: 'img/aurumcapa.png',
-        link: 'https://tarxdev.github.io/Aurum/'
+        link: 'https://aurum-dun.vercel.app/'
     },
     {
         title: 'Senses Landing Page',
@@ -300,7 +300,7 @@ const allProjects = [
         description:
             'Landing page para o Senses, uma plataforma inovadora que conecta pais, crianças e profissionais, criando uma comunidade de apoio e desenvolvimento.',
         image: 'img/senseslp.png',
-        link: '#'
+        link: 'https://lp-senses-horizon-v1.vercel.app/'
     },
     {
         title: 'Sistema de Hospedagem',
@@ -351,8 +351,18 @@ const allProjects = [
         featured: false,
         description:
             'Aplicativo do Alimentando Fases, o ecossistema de saúde e troca de experiências também disponível na versão web.',
-        // Quando tiver o print, use: 'img/alimentandofases-app.jpeg'
-        image: '',
+        image: 'img/alimentandofasesapp.jpeg',
+        link: '#'
+    },
+    {
+        title: 'Senses App',
+        category: 'mobile',
+        type: 'mobile',
+        badge: 'Aplicativo',
+        featured: false,
+        description:
+            'Aplicativo do Senses, uma plataforma de apoio e desenvolvimento para pais, crianças e profissionais.',
+        image: 'img/sensesapp.jpeg',
         link: '#'
     },
     {
