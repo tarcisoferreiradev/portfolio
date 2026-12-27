@@ -737,25 +737,6 @@ header {
     transition: border-color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
-@media (max-width: 640px) {
-    .card-footer {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.75rem;
-    }
-    .card-footer .card-btn,
-    .card-footer .app-details-btn {
-        width: 100%;
-        justify-content: center;
-        padding: 0.5rem 0;
-    }
-    .card-footer > div:first-child,
-    .card-footer > .flex {
-        width: 100%;
-        justify-content: center;
-    }
-}
-
 .card-btn {
     display: inline-flex;
     align-items: center;
