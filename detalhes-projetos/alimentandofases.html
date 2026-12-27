@@ -23,6 +23,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="preload" as="image" href="../mockup/alimentandofases.mockup.png">
+    <link rel="preload" as="image" href="../img/alimentando-fases/af1.png">
 
     <style>
         /* ==================================================
@@ -559,7 +561,7 @@
                         <div class="flex gap-6 py-2">
                             <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
                                 <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
-                                    <img src="../img/alimentando-fases/af1.png" alt="Tela 1 - Alimentando Fases" loading="lazy" decoding="async" class="w-full h-full object-cover select-none pointer-events-none">
+                                    <img src="../img/alimentando-fases/af1.png" alt="Tela 1 - Alimentando Fases" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-cover select-none pointer-events-none">
                                 </div>
                             </div>
                             <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
