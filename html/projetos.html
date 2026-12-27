@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galeria completa de projetos — Tarciso Ferreira.">
+    <meta name="theme-color" content="#fafafa">
+    <title>Todos os Projetos — Tarciso Ferreira</title>
+
+    <script>
+        (function () {
+            const isExplicit = localStorage.getItem('portfolio-theme-explicit') === 'true';
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = isExplicit && (savedTheme === 'dark' || savedTheme === 'light')
+                ? savedTheme
+                : (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+
+    <style>
+        /* ==================================================
+           1. DESIGN TOKENS (LIGHT PADRÃO / DARK OPCIONAL)
+           ================================================== */
+
+        :root,
+        [data-theme="light"] {
+            --bg-base: #fafafa;
+            --bg-surface: #ffffff;
+            --bg-surface-elevated: #ffffff;
+            --bg-card-gradient: linear-gradient(180deg, #ffffff 0%, #f8f8fb 100%);
+            --bg-header-scrolled: rgba(250, 250, 250, 0.88);
+            --bg-pill: #ffffff;
+            --bg-pill-hover: #f2f2f5;
+
+            --border-subtle: rgba(17, 17, 19, 0.18);
+            --border-strong: rgba(17, 17, 19, 0.26);
+
+            --text-primary: #111113;
+            --text-secondary: #52525b;
+            --text-muted: #71717a;
+
+            --accent-crimson: #dc2626;
+            --accent-crimson-light: #b91c1c;
+            --accent-crimson-link: #b91c1c;
+            --accent-crimson-link-hover: #991b1b;
+            --accent-crimson-border: rgba(220, 38, 38, 0.48);
+
+            --shadow-card: 0 3px 8px rgba(0, 0, 0, 0.08), 0 14px 32px -8px rgba(0, 0, 0, 0.18);
+            --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.10), 0 24px 48px -10px rgba(0, 0, 0, 0.26);
+            --shadow-control: 0 2px 5px rgba(0, 0, 0, 0.08), 0 6px 14px -4px rgba(0, 0, 0, 0.14);
+            --shadow-elevated: 0 12px 34px -6px rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.08);
+
+            --text-gradient-bg: linear-gradient(90deg, #111113 0%, #27272a 45%, #dc2626 100%);
+            --scrollbar-track-thumb: linear-gradient(180deg, #dc2626, #991b1b);
+
+            --theme-transition-duration: 0.65s;
+            --theme-transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+            --radius-md: 12px;
+            --radius-lg: 16px;
+
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-base: #050505;
+            --bg-surface: #0d0d0f;
+            --bg-surface-elevated: #141417;
+            --bg-card-gradient: linear-gradient(180deg, rgba(20, 20, 23, 0.9), rgba(10, 10, 12, 0.95));
+            --bg-header-scrolled: rgba(5, 5, 5, 0.80);
+            --bg-pill: rgba(255, 255, 255, 0.05);
+            --bg-pill-hover: rgba(255, 255, 255, 0.1);
+
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.14);
+
+            --text-primary: #f5f5f5;
+            --text-secondary: #a3a3a3;
+            --text-muted: #737373;
+
+            --accent-crimson: #dc2626;
+            --accent-crimson-light: #ef4444;
+            --accent-crimson-link: #f87171;
+            --accent-crimson-link-hover: #fca5a5;
+            --accent-crimson-border: rgba(220, 38, 38, 0.35);
+
+            --shadow-card: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+            --shadow-card-hover: 0 20px 40px -12px rgba(0, 0, 0, 0.7);
+            --shadow-control: none;
+            --shadow-elevated: 0 20px 40px -12px rgba(0, 0, 0, 0.75);
+
+            --text-gradient-bg: linear-gradient(90deg, #ffffff 0%, #f5f5f5 45%, #ef4444 100%);
+            --scrollbar-track-thumb: linear-gradient(180deg, #991b1b, #450a0a);
+        }
+
+        /* ==================================================
+           2. VIEW TRANSITIONS & SCROLLBAR
+           ================================================== */
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-new(root) {
+            z-index: 9999;
+        }
+
+        *::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+            background-color: transparent;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-track-thumb);
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+
+        /* ==================================================
+           3. BASE & GRADIENTE VERMELHO SUAVE
+           ================================================== */
+
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: #991b1b transparent;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            position: relative;
+            font-family: "Inter", sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            transition:
+                background-color var(--theme-transition-duration) var(--theme-transition-ease),
+                color var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: #fafafa;
+            background-image:
+                radial-gradient(ellipse 75% 55% at 50% -10%, rgba(220, 38, 38, 0.11), transparent 70%),
+                radial-gradient(circle 55vw at 88% 32%, rgba(185, 28, 28, 0.065), transparent 65%),
+                radial-gradient(circle 52vw at 10% 88%, rgba(153, 27, 27, 0.075), transparent 70%);
+            opacity: 1;
+            transition: opacity var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: #050505;
+            background-image:
+                radial-gradient(ellipse 75% 55% at 50% -10%, rgba(153, 27, 27, 0.18), transparent 70%),
+                radial-gradient(circle 55vw at 88% 32%, rgba(127, 29, 29, 0.10), transparent 65%),
+                radial-gradient(circle 52vw at 10% 88%, rgba(69, 10, 10, 0.14), transparent 70%);
+            opacity: 0;
+            transition: opacity var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        [data-theme="dark"] body::before { opacity: 0; }
+        [data-theme="dark"] body::after { opacity: 1; }
+
+        .hidden { display: none !important; }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==================================================
+           4. CABEÇALHO FIXO & CONTROLES
+           ================================================== */
+
+        #gallery-header {
+            position: sticky;
+            top: 0;
+            z-index: 70;
+            background-color: var(--bg-header-scrolled);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-control);
+            transition:
+                background-color var(--theme-transition-duration) var(--theme-transition-ease),
+                border-color var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        .gallery-pill-btn {
+            color: var(--text-primary);
+            background-color: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-control);
+            text-decoration: none;
+        }
+
+        .gallery-pill-btn:hover {
+            background-color: var(--bg-pill-hover);
+            border-color: var(--accent-crimson-border);
+        }
+
+        .gallery-search-input {
+            color: var(--text-primary);
+            background-color: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-control);
+        }
+
+        .gallery-search-input::placeholder { color: var(--text-muted); }
+
+        .gallery-search-input:focus {
+            outline: none;
+            border-color: var(--accent-crimson-border);
+            background-color: var(--bg-surface);
+        }
+
+        .gallery-search-icon { color: var(--text-muted); }
+
+        .theme-toggle-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 9999px;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-pill);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-control);
+            cursor: pointer;
+            overflow: hidden;
+            transition:
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                color var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--bg-pill-hover);
+            border-color: var(--accent-crimson-border);
+        }
+
+        .theme-toggle-btn:active { transform: scale(0.92); }
+
+        .theme-icon {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            transition:
+                opacity 0.4s var(--theme-transition-ease),
+                transform 0.55s var(--theme-transition-ease);
+        }
+
+        [data-theme="light"] .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+        [data-theme="light"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+        [data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+        [data-theme="dark"] .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+
+        [data-theme="light"] .theme-toggle-btn:hover .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+        [data-theme="light"] .theme-toggle-btn:hover .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+        [data-theme="dark"] .theme-toggle-btn:hover .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+        [data-theme="dark"] .theme-toggle-btn:hover .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+        [data-theme="dark"] .icon-light-version { display: none !important; }
+        [data-theme="light"] .icon-dark-version { display: none !important; }
+        [data-theme="light"] .icon-light-version { display: block !important; }
+        [data-theme="dark"] .icon-dark-version { display: block !important; }
+
+        /* Menu de categorias */
+        #category-navigation-menu {
+            background-color: var(--bg-surface-elevated);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-elevated);
+            transition:
+                background-color var(--theme-transition-duration) var(--theme-transition-ease),
+                border-color var(--theme-transition-duration) var(--theme-transition-ease),
+                transform 0.25s var(--ease-smooth),
+                opacity 0.25s var(--ease-smooth);
+        }
+
+        #category-navigation-menu.active {
+            display: block !important;
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .nav-menu-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .nav-menu-item:hover {
+            background-color: var(--bg-pill-hover);
+            color: var(--text-primary);
+            padding-left: 1.25rem;
+        }
+
+        /* ==================================================
+           5. TÍTULOS & ESTADO VAZIO
+           ================================================== */
+
+        .text-gradient {
+            background-image: var(--text-gradient-bg);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-text-secondary { color: var(--text-secondary); }
+
+        .category-section-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            scroll-margin-top: 120px;
+        }
+
+        .category-section-title::before {
+            content: "";
+            display: block;
+            width: 4px;
+            height: 28px;
+            background: var(--accent-crimson);
+            border-radius: 2px;
+        }
+
+        .portfolio-empty-message {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* ==================================================
+           6. CARDS & BADGES
+           ================================================== */
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .card-grid article {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            min-width: 0;
+            min-height: 460px;
+            background: var(--bg-card-gradient);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            transition:
+                transform 0.35s var(--ease-smooth),
+                box-shadow 0.35s ease,
+                border-color var(--theme-transition-duration) var(--theme-transition-ease),
+                background var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        .card-grid article:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .card-grid article:focus-visible {
+            outline: 2px solid var(--accent-crimson);
+            outline-offset: 4px;
+        }
+
+        .card-grid .card-image-container {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .card-grid .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s var(--ease-smooth);
+        }
+
+        .card-grid article:hover .card-image-container img { transform: scale(1.06); }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+            padding: 1.5rem;
+            text-align: left;
+        }
+
+        .card-grid h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            line-height: 1.25;
+            color: var(--text-primary);
+        }
+
+        .card-grid p {
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-crimson-link);
+            text-decoration: none;
+            transition: color 0.25s ease, gap 0.25s ease;
+        }
+
+        .card-grid article:hover .card-btn,
+        .card-btn:hover {
+            color: var(--accent-crimson-link-hover);
+            gap: 0.75rem;
+        }
+
+        .card-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Hover glow por categoria */
+        .card-glow-health:hover { border-color: rgba(16, 185, 129, 0.55); }
+        .card-glow-webgraphics:hover { border-color: rgba(234, 179, 8, 0.6); }
+        .card-glow-ecommerce:hover { border-color: rgba(99, 102, 241, 0.55); }
+        .card-glow-special:hover,
+        .card-glow-default:hover { border-color: var(--accent-crimson-border); }
+        .card-glow-systems:hover { border-color: rgba(6, 182, 212, 0.55); }
+        .card-glow-infra:hover { border-color: rgba(249, 115, 22, 0.55); }
+        .card-glow-games:hover { border-color: rgba(132, 204, 22, 0.55); }
+
+        /* Badges */
+        .category-badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 6px;
+            pointer-events: none;
+            border: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        .badge-health { background-color: rgba(16, 185, 129, 0.12); color: #059669; border-color: rgba(16, 185, 129, 0.32); }
+        .badge-webgraphics { background-color: rgba(234, 179, 8, 0.14); color: #b45309; border-color: rgba(234, 179, 8, 0.38); }
+        .badge-ecommerce { background-color: rgba(99, 102, 241, 0.12); color: #4f46e5; border-color: rgba(99, 102, 241, 0.32); }
+        .badge-landingpage,
+        .badge-systems { background-color: rgba(6, 182, 212, 0.12); color: #0891b2; border-color: rgba(6, 182, 212, 0.32); }
+        .badge-special { background-color: rgba(220, 38, 38, 0.12); color: #dc2626; border-color: rgba(220, 38, 38, 0.32); }
+        .badge-infra { background-color: rgba(249, 115, 22, 0.12); color: #ea580c; border-color: rgba(249, 115, 22, 0.32); }
+        .badge-games { background-color: rgba(132, 204, 22, 0.12); color: #65a30d; border-color: rgba(132, 204, 22, 0.32); }
+
+        [data-theme="dark"] .badge-health { color: #34d399; }
+        [data-theme="dark"] .badge-webgraphics { color: #facc15; }
+        [data-theme="dark"] .badge-ecommerce { color: #818cf8; }
+        [data-theme="dark"] .badge-landingpage,
+        [data-theme="dark"] .badge-systems { color: #22d3ee; }
+        [data-theme="dark"] .badge-special { color: #f87171; }
+        [data-theme="dark"] .badge-infra { color: #fb923c; }
+        [data-theme="dark"] .badge-games { color: #a3e635; }
+
+        @media (max-width: 640px) {
+            .card-grid { gap: 1.5rem; }
+            .card-grid article { min-height: auto; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            body, body::before, body::after, .theme-icon { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <header id="gallery-header" class="px-4 sm:px-8 py-4">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                <a href="../index.html" class="gallery-pill-btn flex items-center gap-2 transition-all group px-4 py-2 rounded-full w-full md:w-auto justify-center md:justify-start">
+                    <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span class="font-semibold tracking-wide" data-i18n="btn.backHome">Voltar ao Início</span>
+                </a>
+
+                <div class="relative w-full max-w-md mx-auto">
+                    <input type="text" id="project-search-input" placeholder="Pesquisar projetos..." class="gallery-search-input w-full rounded-full py-2 pl-10 pr-4 transition-all" aria-label="Pesquisar projetos" data-i18n="search.placeholder">
+                    <svg class="gallery-search-icon absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+
+                <div class="flex items-center gap-3 w-full md:w-auto justify-center md:justify-end">
+                    <div class="relative flex-1 md:flex-initial">
+                        <button id="filter-toggle-btn" type="button" class="gallery-pill-btn flex items-center gap-2 transition-colors px-4 py-2 rounded-full w-full md:w-auto justify-center cursor-pointer" aria-haspopup="true" aria-expanded="false">
+                            <span class="font-semibold" data-i18n="categories.title">Categorias</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                            </svg>
+                        </button>
+                        <div id="category-navigation-menu" class="hidden absolute right-0 top-full mt-3 w-64 rounded-2xl p-2 transform origin-top-right scale-95 opacity-0 z-[80]" role="menu">
+                            <div class="flex flex-col gap-1" id="nav-menu-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="relative inline-block text-left" id="lang-dropdown-container">
+                        <button id="lang-toggle-btn" type="button" class="gallery-pill-btn flex items-center justify-between gap-1 transition-all w-[78px] px-2.5 py-1.5 rounded-full cursor-pointer text-xs sm:text-sm font-semibold flex-shrink-0" aria-haspopup="true" aria-expanded="false" title="Selecionar idioma / Select language">
+                            <span id="current-lang-flag" class="text-base leading-none">🇧🇷</span>
+                            <span id="current-lang-code" class="uppercase">PT</span>
+                            <svg class="w-3.5 h-3.5 transition-transform duration-300" id="lang-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+
+                        <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 w-40 rounded-2xl p-1.5 transform origin-top-right scale-95 opacity-0 transition-all duration-300 ease-out z-[90] shadow-xl border border-subtle" style="background-color: var(--bg-surface-elevated);">
+                            <button type="button" class="lang-option w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-medium transition-colors hover:bg-neutral-900/5 dark:hover:bg-white/5 cursor-pointer" data-lang="pt">
+                                <span class="text-base">🇧🇷</span>
+                                <span>Português</span>
+                            </button>
+                            <button type="button" class="lang-option w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-medium transition-colors hover:bg-neutral-900/5 dark:hover:bg-white/5 cursor-pointer" data-lang="en">
+                                <span class="text-base">🇺🇸</span>
+                                <span>English</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Alternar para modo escuro" title="Alternar tema">
+                        <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-8 pt-14 pb-24">
+            <div class="text-center mb-14">
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tighter mb-4"><span class="text-gradient" data-i18n="projects.title">Todos os Projetos</span></h1>
+                <p class="section-text-secondary text-base sm:text-lg max-w-2xl mx-auto" data-i18n="projects.subtitle">Explore o portfólio completo organizado por categoria — sites, sistemas web, infraestrutura e experimentos.</p>
+            </div>
+
+            <p id="portfolio-empty-message" class="portfolio-empty-message hidden" role="status" data-i18n="projects.empty">
+                Nenhum projeto encontrado para esse filtro.
+            </p>
+
+            <div id="full-portfolio-container" class="space-y-20"></div>
+        </main>
+    </div>
+
+    <script>
+        const THEME_STORAGE_KEY = 'portfolio-theme';
+        const THEME_EXPLICIT_KEY = 'portfolio-theme-explicit';
+
+        function applyTheme(theme, save = false) {
+            const validTheme = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', validTheme);
+            if (save) {
+                localStorage.setItem(THEME_STORAGE_KEY, validTheme);
+                localStorage.setItem(THEME_EXPLICIT_KEY, 'true');
+            }
+
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) {
+                metaTheme.setAttribute('content', validTheme === 'dark' ? '#050505' : '#fafafa');
+            }
+
+            const toggleBtn = document.getElementById('theme-toggle');
+            if (toggleBtn) {
+                toggleBtn.setAttribute(
+                    'aria-label',
+                    validTheme === 'dark' ? 'Alternar para modo claro' : 'Alternar para modo escuro'
+                );
+            }
+        }
+
+        function transitionTheme(nextTheme, originEvent) {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (typeof document.startViewTransition !== 'function' || prefersReducedMotion) {
+                applyTheme(nextTheme, true);
+                return;
+            }
+
+            const rect = originEvent?.currentTarget?.getBoundingClientRect();
+            const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+            const y = rect ? rect.top + rect.height / 2 : 0;
+            const endRadius = Math.hypot(
+                Math.max(x, window.innerWidth - x),
+                Math.max(y, window.innerHeight - y)
+            );
+
+            const transition = document.startViewTransition(() => applyTheme(nextTheme, true));
+            transition.ready.then(() => {
+                document.documentElement.animate(
+                    {
+                        clipPath: [
+                            `circle(0px at ${x}px ${y}px)`,
+                            `circle(${endRadius}px at ${x}px ${y}px)`
+                        ]
+                    },
+                    {
+                        duration: 650,
+                        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                        pseudoElement: '::view-transition-new(root)'
+                    }
+                );
+            });
+        }
+
+        function initThemeToggle() {
+            const isExplicit = localStorage.getItem(THEME_EXPLICIT_KEY) === 'true';
+            const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = isExplicit && (savedTheme === 'dark' || savedTheme === 'light')
+                ? savedTheme
+                : (prefersDark ? 'dark' : 'light');
+            applyTheme(theme, false);
+
+            const toggleBtn = document.getElementById('theme-toggle');
+            if (!toggleBtn) return;
+
+            toggleBtn.addEventListener('click', (event) => {
+                const current = document.documentElement.getAttribute('data-theme');
+                transitionTheme(current === 'dark' ? 'light' : 'dark', event);
+            });
+        }
+
+        function normalizeText(value = '') {
+            return value
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        const categoryConfig = [
+            { id: 'health', title: 'Saúde e Bem-Estar', badgeClass: 'badge-health', glowClass: 'card-glow-health' },
+            { id: 'multiplatform', title: 'Multiplataforma', badgeClass: 'badge-multiplatform', glowClass: 'card-glow-health' },
+            { id: 'webgraphics', title: 'Web Graphics', badgeClass: 'badge-webgraphics', glowClass: 'card-glow-webgraphics' },
+            { id: 'ecommerce', title: 'E-commerce', badgeClass: 'badge-ecommerce', glowClass: 'card-glow-ecommerce' },
+            { id: 'landingpage', title: 'Landing Pages', badgeClass: 'badge-landingpage', glowClass: 'card-glow-systems' },
+            { id: 'special', title: 'Projetos Especiais', badgeClass: 'badge-special', glowClass: 'card-glow-special' },
+            { id: 'systems', title: 'Sistemas Web', badgeClass: 'badge-systems', glowClass: 'card-glow-systems' },
+            { id: 'infra', title: 'Infraestrutura', badgeClass: 'badge-infra', glowClass: 'card-glow-infra' },
+            { id: 'games', title: 'Game Center', badgeClass: 'badge-games', glowClass: 'card-glow-games' }
+        ];
+
+        const allProjects = [
+            {
+                title: 'Alimentando Fases',
+                category: 'multiplatform',
+                badge: 'Multiplataforma',
+                languages: ['javascript', 'kotlin', 'composemultiplatform'],
+                description: 'Ecossistema completo de saúde e nutrição: plataforma web com rede social integrada e aplicativo móvel para acompanhamento contínuo.',
+                imageLight: '../img/alimentando-fases/afmodoclaro.png',
+                imageDark: '../img/alimentando-fases/afmododark.png',
+                detailsUrl: '../detalhes-projetos/alimentandofases.html'
+            },
+            {
+                title: "AURUM '25",
+                category: 'webgraphics',
+                badge: 'Web Graphics',
+                languages: ['gsap', 'threejs', 'javascript'],
+                description: 'Experiência imersiva em WebGL com estética Dark Luxury. Shaders customizados, física dinâmica e pós-processamento de alta fidelidade.',
+                image: '../img/aurumcapa.png',
+                detailsUrl: '../detalhes-projetos/aurum.html'
+            },
+            {
+                title: 'Senses Landing Page',
+                category: 'landingpage',
+                badge: 'Landing Page',
+                languages: ['typescript', 'nextjs'],
+                description: 'Landing page para o Senses, uma plataforma inovadora que conecta pais, crianças e profissionais, criando uma comunidade de apoio e desenvolvimento.',
+                image: '../img/senseslp.png',
+                detailsUrl: '../detalhes-projetos/senses.html'
+            },
+            {
+                title: 'Sistema de Hospedagem',
+                category: 'systems',
+                badge: 'Sistemas Web',
+                languages: ['html5', 'css3', 'javascript'],
+                description: 'Modelo de classes em C# para um sistema de hotel, com lógica para cálculo de diárias.',
+                image: 'https://placehold.co/600x400/000/fff?text=Hospedagem+.NET',
+                detailsUrl: '../detalhes-projetos/sistema-hospedagem.html'
+            },
+            {
+                title: 'Sistema de Estacionamento',
+                category: 'systems',
+                badge: 'Sistemas Web',
+                languages: ['html5', 'css3', 'javascript'],
+                description: 'Sistema de console em C# para gerenciar a entrada, saída e cobrança de veículos.',
+                image: 'https://placehold.co/600x400/000/fff?text=C%23+Console',
+                detailsUrl: '../detalhes-projetos/sistema-estacionamento.html'
+            },
+            {
+                title: 'Site com Docker e Apache',
+                category: 'infra',
+                badge: 'Infraestrutura',
+                languages: ['html5', 'css3', 'javascript'],
+                description: 'Uso de Docker Compose para servir um site estático com um container do servidor Apache.',
+                image: 'https://placehold.co/600x400/000/fff?text=Docker+Compose',
+                detailsUrl: '../detalhes-projetos/docker-apache.html'
+            },
+            {
+                title: 'Retro Arcade Game',
+                category: 'games',
+                badge: 'Game Center',
+                languages: ['html5', 'css3', 'javascript'],
+                description: 'Jogo 2D clássico desenvolvido com HTML5 Canvas e JS puro.',
+                image: 'https://placehold.co/600x400/1e293b/4079ff?text=Game',
+                detailsUrl: '../detalhes-projetos/retro-arcade.html'
+            },
+            {
+                title: 'Cartão de Natal Interativo',
+                category: 'special',
+                badge: 'Projetos Especiais',
+                languages: ['html5', 'css3', 'javascript'],
+                description: 'Animação festiva com partículas de neve e mensagem personalizada.',
+                image: 'https://placehold.co/600x400/1e293b/4079ff?text=Natal',
+                detailsUrl: '../detalhes-projetos/cartao-natal.html'
+            },
+            {
+                title: 'Convite de Aniversário Digital',
+                category: 'special',
+                badge: 'Projetos Especiais',
+                languages: ['html5', 'css3', 'javascript'],
+                description: 'Sistema de RSVP digital com contagem regressiva.',
+                image: 'https://placehold.co/600x400/1e293b/4079ff?text=Aniversario',
+                detailsUrl: '../detalhes-projetos/convite-aniversario.html'
+            }
+        ];
+
+        function renderLanguageBadges(item, basePath = '../') {
+            const langs = item.languages || (
+                item.category === 'health' && item.title.includes('Alimentando') && !item.type
+                    ? ['javascript']
+                    : (item.type === 'mobile' || item.category === 'mobile'
+                        ? ['composemultiplatform']
+                        : ['html5', 'css3', 'javascript'])
+            );
+            const iconMap = {
+                'html5': { file: 'html5.png', name: 'HTML5', extraClass: '' },
+                'css3': { file: 'css3.png', name: 'CSS3', extraClass: 'scale-125' },
+                'javascript': { file: 'javascript.png', name: 'JavaScript', extraClass: '' },
+                'js': { file: 'javascript.png', name: 'JavaScript', extraClass: '' },
+                'kotlin': { file: 'kotlin.png', name: 'Kotlin', extraClass: 'scale-110' },
+                'composemultiplatform': { file: 'composemultiplatform.png', name: 'Compose Multiplatform', extraClass: '' },
+                'compose': { file: 'composemultiplatform.png', name: 'Compose Multiplatform', extraClass: '' },
+                'typescript': { file: 'typescript.png', name: 'TypeScript', extraClass: '' },
+                'ts': { file: 'typescript.png', name: 'TypeScript', extraClass: '' },
+                'gsap': { file: 'gsap.png', name: 'GSAP', extraClass: '' },
+                'nextjs': { lightFile: 'nextjsmodoclaro.png', darkFile: 'nextjsmododark.png', name: 'Next.js', extraClass: '' },
+                'next': { lightFile: 'nextjsmodoclaro.png', darkFile: 'nextjsmododark.png', name: 'Next.js', extraClass: '' },
+                'threejs': { lightFile: 'threejsmodoclaro.png', darkFile: 'threejsmododark.png', name: 'Three.js', extraClass: '' },
+                'three': { lightFile: 'threejsmodoclaro.png', darkFile: 'threejsmododark.png', name: 'Three.js', extraClass: '' }
+            };
+
+            const iconsHTML = langs.map(lang => {
+                const info = iconMap[lang.toLowerCase()];
+                if (info) {
+                    if (info.lightFile && info.darkFile) {
+                        return `
+                            <div class="relative group/lang flex items-center justify-center cursor-pointer">
+                                <img src="${basePath}img/languages/${info.lightFile}" alt="${info.name}" class="w-5.5 h-5.5 sm:w-6 sm:h-6 object-contain ${info.extraClass} icon-light-version transition-all duration-300 ease-out group-hover/lang:scale-130 group-hover/lang:-translate-y-1">
+                                <img src="${basePath}img/languages/${info.darkFile}" alt="${info.name}" class="w-5.5 h-5.5 sm:w-6 sm:h-6 object-contain ${info.extraClass} icon-dark-version transition-all duration-300 ease-out group-hover/lang:scale-130 group-hover/lang:-translate-y-1">
+                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 pointer-events-none group-hover/lang:opacity-100 group-hover/lang:pointer-events-auto transition-all duration-300 transform translate-y-1 group-hover/lang:translate-y-0 text-[10px] font-bold text-white px-2 py-0.5 rounded-md bg-neutral-900/95 dark:bg-black/95 border border-[#5D8C4A]/60 shadow-xl whitespace-nowrap z-30">
+                                    ${info.name}
+                                </span>
+                            </div>
+                        `;
+                    } else if (info.file) {
+                        return `
+                            <div class="relative group/lang flex items-center justify-center cursor-pointer">
+                                <img src="${basePath}img/languages/${info.file}" alt="${info.name}" class="w-5.5 h-5.5 sm:w-6 sm:h-6 object-contain ${info.extraClass} transition-all duration-300 ease-out group-hover/lang:scale-130 group-hover/lang:-translate-y-1">
+                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 pointer-events-none group-hover/lang:opacity-100 group-hover/lang:pointer-events-auto transition-all duration-300 transform translate-y-1 group-hover/lang:translate-y-0 text-[10px] font-bold text-white px-2 py-0.5 rounded-md bg-neutral-900/95 dark:bg-black/95 border border-[#5D8C4A]/60 shadow-xl whitespace-nowrap z-30">
+                                    ${info.name}
+                                </span>
+                            </div>
+                        `;
+                    }
+                }
+                return `<span class="text-xs font-bold uppercase">${lang}</span>`;
+            }).join('');
+
+            return `<div class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-neutral-900/5 dark:bg-white/5 border border-neutral-300 dark:border-subtle group-hover:border-[#5D8C4A]/60 transition-colors" title="Linguagens do projeto">${iconsHTML}</div>`;
+        }
+
+        function createCardHTML(item) {
+            const title = (typeof getProjectTranslation === 'function' ? getProjectTranslation(item.title, 'title') : null) || item.title;
+            const desc = (typeof getProjectTranslation === 'function' ? getProjectTranslation(item.title, 'desc') : null) || item.description;
+            const catConfig = categoryConfig.find((c) => c.id === item.category);
+            const glowClass = catConfig?.glowClass || 'card-glow-default';
+            const badgeClass = catConfig?.badgeClass || '';
+            const badgeLabel = item.badge || catConfig?.title || '';
+            const targetUrl = item.detailsUrl || '#';
+
+            return `
+                <article
+                    class="${glowClass} group"
+                    data-details-url="${targetUrl}"
+                    data-search-text="${normalizeText(`${title} ${desc} ${badgeLabel}`)}"
+                    role="link"
+                    tabindex="0"
+                    aria-label="Ver detalhes do projeto ${title}"
+                >
+                    <div class="card-image-container">
+                        ${
+                            item.imageLight && item.imageDark
+                                ? `
+                                    <img src="${item.imageLight}" alt="${title}" class="icon-light-version" loading="lazy">
+                                    <img src="${item.imageDark}" alt="${title}" class="icon-dark-version" loading="lazy">
+                                  `
+                                : `<img src="${item.image}" alt="${title}" loading="lazy">`
+                        }
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <h2>${title}</h2>
+                            <p>${desc}</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="${targetUrl}" class="card-btn">
+                                <span>Ver projeto</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                                </svg>
+                            </a>
+                            ${renderLanguageBadges(item, '../')}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderPortfolio() {
+            const container = document.getElementById('full-portfolio-container');
+            const menuList = document.getElementById('nav-menu-list');
+            if (!container || !menuList) return;
+
+            container.innerHTML = '';
+            menuList.innerHTML = '';
+
+            categoryConfig.forEach((category) => {
+                const projects = allProjects.filter((p) => p.category === category.id);
+                if (projects.length === 0) return;
+
+                const section = document.createElement('section');
+                section.className = 'category-section';
+                section.id = `section-${category.id}`;
+                section.innerHTML = `
+                    <h2 class="category-section-title">${category.title}</h2>
+                    <div class="card-grid">${projects.map(createCardHTML).join('')}</div>
+                `;
+                container.appendChild(section);
+
+                const navBtn = document.createElement('button');
+                navBtn.type = 'button';
+                navBtn.className = 'nav-menu-item';
+                navBtn.dataset.target = `section-${category.id}`;
+                navBtn.textContent = category.title;
+                menuList.appendChild(navBtn);
+            });
+        }
+
+        function initCardNavigation() {
+            const container = document.getElementById('full-portfolio-container');
+            if (!container) return;
+
+            container.addEventListener('click', (event) => {
+                if (event.target.closest('a')) return;
+                const card = event.target.closest('article[data-details-url]');
+                if (!card) return;
+
+                const url = card.dataset.detailsUrl;
+                if (url && url !== '#') {
+                    window.location.href = url;
+                }
+            });
+
+            container.addEventListener('keydown', (event) => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                const card = event.target.closest('article[data-details-url]');
+                if (!card || event.target.closest('a')) return;
+
+                event.preventDefault();
+                const url = card.dataset.detailsUrl;
+                if (url && url !== '#') {
+                    window.location.href = url;
+                }
+            });
+        }
+
+        function applyFilters() {
+            const searchTerm = normalizeText(document.getElementById('project-search-input')?.value || '');
+            let totalVisible = 0;
+
+            document.querySelectorAll('.category-section').forEach((section) => {
+                let sectionVisible = 0;
+
+                section.querySelectorAll('article').forEach((card) => {
+                    const isVisible = (card.dataset.searchText || '').includes(searchTerm);
+                    card.classList.toggle('hidden', !isVisible);
+                    if (isVisible) {
+                        sectionVisible++;
+                        totalVisible++;
+                    }
+                });
+
+                section.classList.toggle('hidden', sectionVisible === 0);
+            });
+
+            document.getElementById('portfolio-empty-message')?.classList.toggle('hidden', totalVisible > 0);
+
+            document.querySelectorAll('#nav-menu-list .nav-menu-item').forEach((btn) => {
+                const target = document.getElementById(btn.dataset.target);
+                btn.classList.toggle('hidden', !(target && !target.classList.contains('hidden')));
+            });
+        }
+
+        function initControls() {
+            document.getElementById('project-search-input')?.addEventListener('input', applyFilters);
+
+            const toggleBtn = document.getElementById('filter-toggle-btn');
+            const menuContainer = document.getElementById('category-navigation-menu');
+
+            if (toggleBtn && menuContainer) {
+                toggleBtn.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    const isOpen = menuContainer.classList.toggle('active');
+                    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+                });
+
+                document.addEventListener('click', (event) => {
+                    if (!menuContainer.contains(event.target) && !toggleBtn.contains(event.target)) {
+                        menuContainer.classList.remove('active');
+                        toggleBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                menuContainer.addEventListener('click', (event) => {
+                    const item = event.target.closest('.nav-menu-item');
+                    if (!item) return;
+                    const target = document.getElementById(item.dataset.target);
+                    if (target && !target.classList.contains('hidden')) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    menuContainer.classList.remove('active');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initThemeToggle();
+            renderPortfolio();
+            initCardNavigation();
+            initControls();
+            applyFilters();
+        });
+    </script>
+    <script src="../js/i18n.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,12 @@
 {
   "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
   "dependencies": {
     "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.12"
   }
 }

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detalhes do projeto Alimentando Fases — ecossistema de saúde, nutrição e comunidade integrado.">
+    <meta name="theme-color" content="#fafafa">
+    <title>Alimentando Fases — Detalhes do Projeto | Tarciso Ferreira</title>
+
+    <script>
+        (function () {
+            const isExplicit = localStorage.getItem('portfolio-theme-explicit') === 'true';
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = isExplicit && (savedTheme === 'dark' || savedTheme === 'light')
+                ? savedTheme
+                : (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+
+    <style>
+        /* ==================================================
+           1. DESIGN TOKENS (LIGHT PADRÃO / DARK OPCIONAL)
+           ================================================== */
+
+        :root,
+        [data-theme="light"] {
+            --bg-base: #fafafa;
+            --bg-surface: #ffffff;
+            --bg-surface-elevated: #ffffff;
+            --bg-card-gradient: linear-gradient(180deg, #ffffff 0%, #f8f8fb 100%);
+            --bg-header-scrolled: rgba(250, 250, 250, 0.88);
+            --bg-pill: #ffffff;
+            --bg-pill-hover: #f2f2f5;
+
+            --border-subtle: rgba(17, 17, 19, 0.16);
+            --border-strong: rgba(17, 17, 19, 0.24);
+
+            --text-primary: #111113;
+            --text-secondary: #52525b;
+            --text-muted: #71717a;
+
+            --accent-crimson: #5D8C4A;
+            --accent-crimson-light: #4A7039;
+            --accent-crimson-border: rgba(93, 140, 74, 0.45);
+
+            --accent-health: #5D8C4A;
+            --accent-health-bg: rgba(93, 140, 74, 0.12);
+            --accent-health-border: rgba(93, 140, 74, 0.35);
+
+            --shadow-card: 0 3px 8px rgba(0, 0, 0, 0.07), 0 14px 32px -8px rgba(0, 0, 0, 0.16);
+            --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.10), 0 24px 48px -10px rgba(0, 0, 0, 0.24);
+            --shadow-control: 0 2px 5px rgba(0, 0, 0, 0.08), 0 6px 14px -4px rgba(0, 0, 0, 0.14);
+
+            --text-gradient-bg: linear-gradient(90deg, #111113 0%, #27272a 45%, #5D8C4A 100%);
+            --scrollbar-track-thumb: linear-gradient(180deg, #5D8C4A, #4A7039);
+
+            --theme-transition-duration: 0.65s;
+            --theme-transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-base: #050505;
+            --bg-surface: #0d0d0f;
+            --bg-surface-elevated: #141417;
+            --bg-card-gradient: linear-gradient(180deg, rgba(20, 20, 23, 0.92), rgba(10, 10, 12, 0.96));
+            --bg-header-scrolled: rgba(5, 5, 5, 0.80);
+            --bg-pill: rgba(255, 255, 255, 0.05);
+            --bg-pill-hover: rgba(255, 255, 255, 0.1);
+
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.15);
+
+            --text-primary: #f5f5f5;
+            --text-secondary: #a3a3a3;
+            --text-muted: #737373;
+
+            --accent-crimson: #6EA058;
+            --accent-crimson-light: #7fb567;
+            --accent-crimson-border: rgba(93, 140, 74, 0.38);
+
+            --accent-health: #6EA058;
+            --accent-health-bg: rgba(93, 140, 74, 0.14);
+            --accent-health-border: rgba(93, 140, 74, 0.35);
+
+            --shadow-card: 0 20px 50px -20px rgba(0, 0, 0, 0.85);
+            --shadow-card-hover: 0 24px 48px -12px rgba(0, 0, 0, 0.9);
+            --shadow-control: none;
+
+            --text-gradient-bg: linear-gradient(90deg, #ffffff 0%, #f5f5f5 45%, #6EA058 100%);
+            --scrollbar-track-thumb: linear-gradient(180deg, #4A7039, #334e27);
+        }
+
+        /* ==================================================
+           2. VIEW TRANSITIONS & SCROLLBAR
+           ================================================== */
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-new(root) { z-index: 9999; }
+
+        *::-webkit-scrollbar { width: 8px; height: 8px; background-color: transparent; }
+        *::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-track-thumb);
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+
+        /* ==================================================
+           3. BASE & GRADIENTE DE FUNDO
+           ================================================== */
+
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: #4A7039 transparent;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            position: relative;
+            font-family: "Inter", sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            transition:
+                background-color var(--theme-transition-duration) var(--theme-transition-ease),
+                color var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: #fafafa;
+            background-image:
+                radial-gradient(ellipse 75% 55% at 50% -10%, rgba(220, 38, 38, 0.11), transparent 70%),
+                radial-gradient(circle 55vw at 88% 32%, rgba(16, 185, 129, 0.06), transparent 65%),
+                radial-gradient(circle 52vw at 10% 88%, rgba(153, 27, 27, 0.075), transparent 70%);
+            opacity: 1;
+            transition: opacity var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: #050505;
+            background-image:
+                radial-gradient(ellipse 75% 55% at 50% -10%, rgba(153, 27, 27, 0.18), transparent 70%),
+                radial-gradient(circle 55vw at 88% 32%, rgba(16, 185, 129, 0.07), transparent 65%),
+                radial-gradient(circle 52vw at 10% 88%, rgba(69, 10, 10, 0.14), transparent 70%);
+            opacity: 0;
+            transition: opacity var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        [data-theme="dark"] body::before { opacity: 0; }
+        [data-theme="dark"] body::after { opacity: 1; }
+
+        .content-wrapper { position: relative; z-index: 1; }
+
+        /* ==================================================
+           4. CABEÇALHO FIXO & BOTÃO DE TEMA
+           ================================================== */
+
+        #detail-header {
+            position: sticky;
+            top: 0;
+            z-index: 70;
+            background-color: var(--bg-header-scrolled);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-control);
+            transition:
+                background-color var(--theme-transition-duration) var(--theme-transition-ease),
+                border-color var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        .nav-pill-btn {
+            color: var(--text-primary);
+            background-color: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-control);
+            text-decoration: none;
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .nav-pill-btn:hover {
+            background-color: var(--bg-pill-hover);
+            border-color: var(--accent-crimson-border);
+        }
+
+
+
+
+
+        /* ==================================================
+           5. LAYOUT TOPO (TEXTO CONTORNANDO IMAGEM À DIREITA)
+           ================================================== */
+
+        .text-gradient {
+            background-image: var(--text-gradient-bg);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            background-color: var(--accent-health-bg);
+            color: var(--accent-health);
+            border: 1px solid var(--accent-health-border);
+        }
+
+        .gradient-btn {
+            border: none;
+            border-radius: 9999px;
+            color: #fff;
+            background: linear-gradient(90deg, #4A7039, #5D8C4A);
+            box-shadow: 0 6px 18px -6px rgba(93, 140, 74, 0.45);
+            transition: filter 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            text-decoration: none;
+        }
+
+        .gradient-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -6px rgba(93, 140, 74, 0.55);
+        }
+
+        .hero-flow::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .media-frame {
+            float: right;
+            width: 42%;
+            max-width: 520px;
+            margin: 0 0 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .media-frame img,
+        .media-frame video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @keyframes smoothSlideFade {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.97);
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+
+        .animate-fade-in {
+            animation: smoothSlideFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @media (max-width: 900px) {
+            .media-frame {
+                float: none;
+                width: 100%;
+                max-width: 100%;
+                min-height: auto;
+                margin: 0 0 2rem 0;
+            }
+        }
+
+        /* ==================================================
+           6. CONTEÚDO INFERIOR (LARGURA TOTAL)
+           ================================================== */
+
+        .surface-card {
+            background: var(--bg-card-gradient);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card);
+            transition:
+                transform 0.35s var(--ease-smooth),
+                box-shadow 0.35s ease,
+                border-color var(--theme-transition-duration) var(--theme-transition-ease),
+                background var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        .surface-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--accent-health-border);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+        }
+
+        .section-heading::before {
+            content: "";
+            display: block;
+            width: 4px;
+            height: 24px;
+            border-radius: 2px;
+            background-color: var(--accent-health);
+        }
+
+        .theme-toggle-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 9999px;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-pill);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-control);
+            cursor: pointer;
+            overflow: hidden;
+            transition:
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                color var(--theme-transition-duration) var(--theme-transition-ease);
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--bg-pill-hover);
+            border-color: var(--accent-health-border);
+        }
+
+        .theme-toggle-btn:active { transform: scale(0.92); }
+
+        .theme-icon {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            transition:
+                opacity 0.4s var(--theme-transition-ease),
+                transform 0.55s var(--theme-transition-ease);
+        }
+
+        [data-theme="light"] .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+        [data-theme="light"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+        [data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+        [data-theme="dark"] .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+
+        [data-theme="light"] .theme-toggle-btn:hover .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+        [data-theme="light"] .theme-toggle-btn:hover .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+        [data-theme="dark"] .theme-toggle-btn:hover .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+        [data-theme="dark"] .theme-toggle-btn:hover .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+
+
+        .tech-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.45rem 0.95rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            background-color: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-control);
+        }
+
+        .text-secondary-themed { color: var(--text-secondary); }
+        .text-muted-themed { color: var(--text-muted); }
+
+        .divider-subtle {
+            border: 0;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            body, body::before, body::after, .theme-icon, .reveal {
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <!-- Cabeçalho -->
+        <header id="detail-header" class="px-4 sm:px-8 py-4">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <a href="../html/projetos.html" class="inline-flex items-center gap-2 text-sm font-medium text-secondary-themed hover:text-primary transition-colors py-1 group">
+                    <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span data-i18n="btn.back">Voltar</span>
+                </a>
+
+                <div class="flex items-center gap-3">
+                    <div class="relative inline-block text-left" id="lang-dropdown-container">
+                        <button id="lang-toggle-btn" type="button" class="gallery-pill-btn flex items-center justify-between gap-1 transition-all w-[78px] px-2.5 py-1.5 rounded-full cursor-pointer text-xs sm:text-sm font-semibold flex-shrink-0" aria-haspopup="true" aria-expanded="false" title="Selecionar idioma / Select language">
+                            <span id="current-lang-flag" class="text-base leading-none">🇧🇷</span>
+                            <span id="current-lang-code" class="uppercase">PT</span>
+                            <svg class="w-3.5 h-3.5 transition-transform duration-300" id="lang-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+
+                        <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 w-40 rounded-2xl p-1.5 transform origin-top-right scale-95 opacity-0 transition-all duration-300 ease-out z-[90] shadow-xl border border-subtle" style="background-color: var(--bg-surface-elevated);">
+                            <button type="button" class="lang-option w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-medium transition-colors hover:bg-neutral-900/5 dark:hover:bg-white/5 cursor-pointer" data-lang="pt">
+                                <span class="text-base">🇧🇷</span>
+                                <span>Português</span>
+                            </button>
+                            <button type="button" class="lang-option w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-medium transition-colors hover:bg-neutral-900/5 dark:hover:bg-white/5 cursor-pointer" data-lang="en">
+                                <span class="text-base">🇺🇸</span>
+                                <span>English</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Alternar para modo escuro" title="Alternar tema">
+                        <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-8 pt-3 sm:pt-5 pb-24 space-y-14 sm:space-y-16">
+            <!-- Topo com float: imagem/vídeo à direita e texto contornando por baixo -->
+            <section class="hero-flow reveal visible">
+                <figure class="media-frame">
+                    <div class="relative w-full aspect-[16/10]">
+                        <div id="media-default" class="w-full h-full">
+                            <img src="../mockup/alimentandofases.mockup.png" alt="Visão Geral - Alimentando Fases" loading="eager" class="w-full h-full object-contain">
+                        </div>
+                        <div id="media-web" class="w-full h-full hidden">
+                            <img src="../mockup/alimentandofases.mockup3.png" alt="Site - Alimentando Fases" loading="lazy" class="w-full h-full object-contain">
+                        </div>
+                        <div id="media-app" class="w-full h-full hidden flex items-center justify-center">
+                            <img src="../mockup/alimentandofases.mockup2.png" alt="Aplicativo Mobile - Alimentando Fases" loading="lazy" style="max-width: 240px; height: auto;" class="object-contain drop-shadow-xl">
+                        </div>
+                    </div>
+
+                    <!-- Switcher pill buttons below the image -->
+                    <div class="flex justify-end">
+                        <div class="flex items-center gap-1.5 p-1.5 rounded-full bg-neutral-900/85 backdrop-blur-xl border border-[#5D8C4A]/40 shadow-2xl shadow-black/60 transition-all duration-300 hover:border-[#5D8C4A]/70">
+                            <button type="button" onclick="switchMedia('default')" id="btn-media-default" class="px-3.5 py-1.5 text-xs font-semibold rounded-full text-white shadow-lg scale-105 transition-all duration-300" style="background: linear-gradient(90deg, #5D8C4A, #4A7039);" data-i18n="media.general">Geral</button>
+                            <button type="button" onclick="switchMedia('web')" id="btn-media-web" class="px-3.5 py-1.5 text-xs font-semibold rounded-full text-zinc-400 hover:text-white hover:bg-white/5 transition-all duration-300" data-i18n="media.site">Site</button>
+                            <button type="button" onclick="switchMedia('app')" id="btn-media-app" class="px-3.5 py-1.5 text-xs font-semibold rounded-full text-zinc-400 hover:text-white hover:bg-white/5 transition-all duration-300" data-i18n="media.app">App Mobile</button>
+                        </div>
+                    </div>
+                </figure>
+
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span class="category-badge">Saúde e Bem-Estar</span>
+                    <span class="text-sm font-medium text-muted-themed">Web &amp; Comunidade</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl font-black tracking-tighter leading-tight mb-4">
+                    <span class="text-gradient">Alimentando Fases</span>
+                </h1>
+
+                <p class="text-secondary-themed text-base sm:text-lg leading-relaxed mb-4" data-i18n="alimentandofases.subtitle">
+                    Ecossistema completo de saúde e nutrição que une uma <strong>plataforma web</strong> com rede social integrada e um <strong>aplicativo mobile</strong> para acompanhamento contínuo e troca de experiências.
+                </p>
+
+                <p class="text-secondary-themed text-base sm:text-lg leading-relaxed mb-6" data-i18n="alimentandofases.desc2">
+                    Desenvolvido com foco em experiência mobile-first, interface intuitiva e performance otimizada para conectar usuários que buscam orientação e apoio nutricional.
+                </p>
+
+                <div class="pt-2">
+                    <a href="https://alimentandofases.vercel.app/" target="_blank" rel="noopener noreferrer" class="gradient-btn inline-flex items-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold">
+                        <span data-i18n="alimentandofases.cta">Acessar projeto ao vivo</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-4.5-4.5h6m0 0v6m0-6L10.5 13.5"></path>
+                        </svg>
+                    </a>
+                </div>
+            </section>
+
+            <hr class="divider-subtle">
+
+            <!-- Carrossel Infinito Contínuo (5 Imagens) -->
+            <section class="reveal">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="section-heading m-0">Galeria de Telas &amp; Recursos</h2>
+                </div>
+
+                <div id="infinite-carousel-wrap" class="relative w-full overflow-hidden py-6" style="overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none;">
+                    <div id="infinite-carousel-track" class="flex gap-6 w-max">
+                        <!-- Set 1 (af1 a af5) -->
+                        <div class="flex gap-6 py-2">
+                            <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
+                                <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
+                                    <img src="../img/alimentando-fases/af1.png" alt="Tela 1 - Alimentando Fases" loading="lazy" class="w-full h-full object-cover select-none pointer-events-none">
+                                </div>
+                            </div>
+                            <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
+                                <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
+                                    <img src="../img/alimentando-fases/af2.png" alt="Tela 2 - Alimentando Fases" loading="lazy" class="w-full h-full object-cover select-none pointer-events-none">
+                                </div>
+                            </div>
+                            <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
+                                <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
+                                    <img src="../img/alimentando-fases/af3.png" alt="Tela 3 - Alimentando Fases" loading="lazy" class="w-full h-full object-cover select-none pointer-events-none">
+                                </div>
+                            </div>
+                            <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
+                                <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
+                                    <img src="../img/alimentando-fases/af4.png" alt="Tela 4 - Alimentando Fases" loading="lazy" class="w-full h-full object-cover select-none pointer-events-none">
+                                </div>
+                            </div>
+                            <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
+                                <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
+                                    <img src="../img/alimentando-fases/af5.png" alt="Tela 5 - Alimentando Fases" loading="lazy" class="w-full h-full object-cover select-none pointer-events-none">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Set 2 (Duplicate for seamless infinite loop) -->
+                        <div class="flex gap-6 py-2" aria-hidden="true">
+                            <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
+                                <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
+                                    <img src="../img/alimentando-fases/af1.png" alt="" loading="lazy" class="w-full h-full object-cover select-none pointer-events-none">
+                                </div>
+                            </div>
+                            <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
+                                <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
+                                    <img src="../img/alimentando-fases/af2.png" alt="" loading="lazy" class="w-full h-full object-cover select-none pointer-events-none">
+                                </div>
+                            </div>
+                            <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
+                                <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
+                                    <img src="../img/alimentando-fases/af3.png" alt="" loading="lazy" class="w-full h-full object-cover select-none pointer-events-none">
+                                </div>
+                            </div>
+                            <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
+                                <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
+                                    <img src="../img/alimentando-fases/af4.png" alt="" loading="lazy" class="w-full h-full object-cover select-none pointer-events-none">
+                                </div>
+                            </div>
+                            <div class="flex-none w-[260px] sm:w-[300px] lg:w-[340px] rounded-2xl overflow-hidden border border-subtle surface-card shadow-card cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D8C4A]/80 z-10 hover:z-30">
+                                <div class="aspect-[16/10] overflow-hidden bg-neutral-900/5">
+                                    <img src="../img/alimentando-fases/af5.png" alt="" loading="lazy" class="w-full h-full object-cover select-none pointer-events-none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sobre a Proposta -->
+            <section class="reveal space-y-4">
+                <h2 class="section-heading" data-i18n="alimentandofases.proposalTitle">Sobre a Proposta</h2>
+                <p class="text-secondary-themed text-base sm:text-lg leading-relaxed" data-i18n="alimentandofases.proposal1">
+                    O <strong style="color: var(--text-primary);">Alimentando Fases</strong> é uma plataforma digital concebida para transformar a relação das pessoas com a nutrição e o bem-estar ao longo de todas as fases da vida. Ao conectar conteúdo educativo baseado em evidências com uma comunidade acolhedora, o projeto elimina barreiras de informação e estimula a troca contínua de experiências.
+                </p>
+                <p class="text-secondary-themed text-base sm:text-lg leading-relaxed" data-i18n="alimentandofases.proposal2">
+                    A arquitetura do ecossistema foi projetada sob diretrizes rigorosas de <strong style="color: var(--text-primary);">UI/UX e alta performance</strong>, garantindo uma navegação intuitiva, acessível e responsiva. O resultado é um ambiente fluido que equilibra convivência social, clareza visual e carregamento ultra-rápido em qualquer dispositivo.
+                </p>
+            </section>
+
+            <!-- Tecnologias & Linguagens -->
+            <section class="reveal space-y-4">
+                <h2 class="section-heading" data-i18n="alimentandofases.techTitle">Tecnologias &amp; Linguagens</h2>
+                <p class="text-secondary-themed text-base sm:text-lg leading-relaxed" data-i18n="alimentandofases.tech1">
+                    A plataforma web do Alimentando Fases foi desenvolvida utilizando uma estrutura limpa e modular com <strong style="color: var(--text-primary);">HTML5</strong> para acessibilidade e semântica, <strong style="color: var(--text-primary);">CSS3</strong> para um layout totalmente responsivo e adaptativo, e <strong style="color: var(--text-primary);">JavaScript</strong> para gerenciar a interatividade em tempo real da rede social e do chat.
+                </p>
+                <p class="text-secondary-themed text-base sm:text-lg leading-relaxed" data-i18n="alimentandofases.tech2">
+                    Para o aplicativo móvel, foi utilizada a linguagem <strong style="color: var(--text-primary);">Kotlin</strong> nativa para Android, focando em alta performance, usabilidade móvel e consumo otimizado de recursos, permitindo que os usuários acessem a comunidade, acompanhem conteúdos e conversem em qualquer lugar.
+                </p>
+            </section>
+        </main>
+
+        <footer class="mt-20 py-12 px-4 sm:px-8 reveal relative overflow-hidden text-white" style="background-color: #5D8C4A;">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Coluna 1: Sobre / Brand -->
+                <div class="space-y-3 md:col-span-2">
+                    <h3 class="font-bold text-xl text-white flex items-center gap-2.5">
+                        <img src="../img/alimentandofasesslogo.png" alt="Logo Alimentando Fases" class="w-8 h-8 rounded-full object-cover shadow-sm">
+                        Alimentando Fases
+                    </h3>
+                    <p class="text-white/90 text-sm leading-relaxed max-w-sm" data-i18n="alimentandofases.footerDesc">
+                        Plataforma digital e aplicativo móvel concebidos para transformar a relação das pessoas com a nutrição e o bem-estar ao longo de todas as fases da vida.
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Navegação -->
+                <div class="space-y-3">
+                    <h4 class="font-semibold text-sm text-white uppercase tracking-wider" data-i18n="footer.nav">Navegação</h4>
+                    <ul class="space-y-2 text-sm text-white/90">
+                        <li><a href="../index.html" class="hover:text-white transition-colors underline-offset-4 hover:underline" data-i18n="btn.backHome">Voltar ao Início</a></li>
+                        <li><a href="../html/projetos.html" class="hover:text-white transition-colors underline-offset-4 hover:underline" data-i18n="projects.title">Todos os Projetos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Redes Sociais -->
+                <div class="space-y-3">
+                    <h4 class="font-semibold text-sm text-white uppercase tracking-wider" data-i18n="footer.contactSocial">Contato &amp; Social</h4>
+                    <div class="flex items-center gap-4 pt-1">
+                        <a href="https://www.instagram.com/tarxdev?utm_source=ig_web_button_share_sheet&amp;rpxt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-white transition-colors" aria-label="Instagram">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none"></circle>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/tarcisoferreiradev" target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-white transition-colors" aria-label="LinkedIn">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M6.5 8.5H3.2V20h3.3V8.5ZM4.85 3A1.95 1.95 0 1 0 4.85 6.9 1.95 1.95 0 0 0 4.85 3ZM20.8 13.4c0-3.46-1.84-5.07-4.3-5.07-1.98 0-2.86 1.1-3.35 1.87V8.5H9.85V20h3.3v-5.68c0-1.5.28-2.95 2.15-2.95 1.85 0 1.87 1.72 1.87 3.05V20h3.3l.33-6.6Z"></path>
+                            </svg>
+                        </a>
+                        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tarcisoferreira.dev@gmail.com" target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-white transition-colors" aria-label="E-mail">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                <path d="m4 7 8 6 8-6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linha Divisória e Copyright -->
+            <div class="max-w-6xl mx-auto pt-6 border-t border-white/20 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/80">
+                <p data-i18n="footer.rights">&copy; 2026 Tarciso Ferreira. Todos os direitos reservados.</p>
+                <div class="flex gap-6">
+                    <span data-i18n="footer.tagline">Desenvolvimento Nativo Android &amp; Web</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const THEME_STORAGE_KEY = 'portfolio-theme';
+        const THEME_EXPLICIT_KEY = 'portfolio-theme-explicit';
+
+        function applyTheme(theme, save = false) {
+            const validTheme = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', validTheme);
+            if (save) {
+                localStorage.setItem(THEME_STORAGE_KEY, validTheme);
+                localStorage.setItem(THEME_EXPLICIT_KEY, 'true');
+            }
+
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) {
+                metaTheme.setAttribute('content', validTheme === 'dark' ? '#050505' : '#fafafa');
+            }
+
+            const toggleBtn = document.getElementById('theme-toggle');
+            if (toggleBtn) {
+                toggleBtn.setAttribute(
+                    'aria-label',
+                    validTheme === 'dark' ? 'Alternar para modo claro' : 'Alternar para modo escuro'
+                );
+            }
+        }
+
+        function transitionTheme(nextTheme, originEvent) {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (typeof document.startViewTransition !== 'function' || prefersReducedMotion) {
+                applyTheme(nextTheme, true);
+                return;
+            }
+
+            const rect = originEvent?.currentTarget?.getBoundingClientRect();
+            const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+            const y = rect ? rect.top + rect.height / 2 : 0;
+            const endRadius = Math.hypot(
+                Math.max(x, window.innerWidth - x),
+                Math.max(y, window.innerHeight - y)
+            );
+
+            const transition = document.startViewTransition(() => applyTheme(nextTheme, true));
+            transition.ready.then(() => {
+                document.documentElement.animate(
+                    {
+                        clipPath: [
+                            `circle(0px at ${x}px ${y}px)`,
+                            `circle(${endRadius}px at ${x}px ${y}px)`
+                        ]
+                    },
+                    {
+                        duration: 650,
+                        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                        pseudoElement: '::view-transition-new(root)'
+                    }
+                );
+            });
+        }
+
+        function initThemeToggle() {
+            const isExplicit = localStorage.getItem(THEME_EXPLICIT_KEY) === 'true';
+            const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = isExplicit && (savedTheme === 'dark' || savedTheme === 'light')
+                ? savedTheme
+                : (prefersDark ? 'dark' : 'light');
+            applyTheme(theme, false);
+
+            const toggleBtn = document.getElementById('theme-toggle');
+            if (!toggleBtn) return;
+
+            toggleBtn.addEventListener('click', (event) => {
+                const current = document.documentElement.getAttribute('data-theme');
+                transitionTheme(current === 'dark' ? 'light' : 'dark', event);
+            });
+        }
+
+        let carouselAnimId = null;
+        let currentScrollSpeed = 1.2;
+        let targetScrollSpeed = 1.2;
+        const normalScrollSpeed = 1.2;
+
+        function initInfiniteCarousel() {
+            const wrap = document.getElementById('infinite-carousel-wrap');
+            if (!wrap) return;
+
+            const track = document.getElementById('infinite-carousel-track');
+            if (!track) return;
+
+            wrap.addEventListener('mouseenter', () => {
+                targetScrollSpeed = 0;
+            });
+
+            wrap.addEventListener('mouseleave', () => {
+                targetScrollSpeed = normalScrollSpeed;
+            });
+
+            wrap.addEventListener('touchstart', () => {
+                targetScrollSpeed = 0;
+            }, { passive: true });
+
+            wrap.addEventListener('touchend', () => {
+                targetScrollSpeed = normalScrollSpeed;
+            }, { passive: true });
+
+            function step() {
+                // Taxa de desaceleração suave (0.015) para desacelerar ao longo de ~2 segundos
+                currentScrollSpeed += (targetScrollSpeed - currentScrollSpeed) * 0.015;
+
+                if (Math.abs(currentScrollSpeed) > 0.001) {
+                    wrap.scrollLeft += currentScrollSpeed;
+
+                    const halfWidth = track.scrollWidth / 2;
+                    if (wrap.scrollLeft >= halfWidth) {
+                        wrap.scrollLeft -= halfWidth;
+                    } else if (wrap.scrollLeft <= 0) {
+                        wrap.scrollLeft += halfWidth;
+                    }
+                }
+
+                carouselAnimId = requestAnimationFrame(step);
+            }
+
+            carouselAnimId = requestAnimationFrame(step);
+        }
+
+        function switchMedia(type) {
+            const defEl = document.getElementById('media-default');
+            const webEl = document.getElementById('media-web');
+            const appEl = document.getElementById('media-app');
+            const btnDef = document.getElementById('btn-media-default');
+            const btnWeb = document.getElementById('btn-media-web');
+            const btnApp = document.getElementById('btn-media-app');
+
+            [defEl, webEl, appEl].forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('animate-fade-in');
+            });
+
+            const activeClass = 'px-3.5 py-1.5 text-xs font-semibold rounded-full text-white shadow-lg scale-105 transition-all duration-300';
+            const inactiveClass = 'px-3.5 py-1.5 text-xs font-semibold rounded-full text-zinc-400 hover:text-white hover:bg-white/5 transition-all duration-300';
+
+            [btnDef, btnWeb, btnApp].forEach(btn => {
+                btn.className = inactiveClass;
+                btn.style.background = '';
+            });
+
+            if (type === 'default') {
+                defEl.classList.remove('hidden');
+                void defEl.offsetWidth;
+                defEl.classList.add('animate-fade-in');
+                btnDef.className = activeClass;
+                btnDef.style.background = 'linear-gradient(90deg, #5D8C4A, #4A7039)';
+            } else if (type === 'web') {
+                webEl.classList.remove('hidden');
+                void webEl.offsetWidth;
+                webEl.classList.add('animate-fade-in');
+                btnWeb.className = activeClass;
+                btnWeb.style.background = 'linear-gradient(90deg, #5D8C4A, #4A7039)';
+            } else {
+                appEl.classList.remove('hidden');
+                void appEl.offsetWidth;
+                appEl.classList.add('animate-fade-in');
+                btnApp.className = activeClass;
+                btnApp.style.background = 'linear-gradient(90deg, #5D8C4A, #4A7039)';
+            }
+        }
+
+        function initScrollReveal() {
+            const elements = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                elements.forEach((el) => el.classList.add('visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+
+            elements.forEach((el) => observer.observe(el));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initThemeToggle();
+            initScrollReveal();
+            initInfiniteCarousel();
+        });
+    </script>
+    <script src="../js/i18n.js" defer></script>
+</body>
+</html>

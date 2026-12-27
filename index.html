@@ -1,85 +1,154 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarciso Ferreira - Portfólio</title>
+    <meta name="description" content="Portfólio oficial de Tarciso Ferreira. Desenvolvedor Full-Stack, Gestor de Projetos e Designer especializado em web apps, experiências imersivas e soluções digitais.">
+    <meta name="theme-color" content="#fafafa">
+    <title>Tarciso Ferreira — Desenvolvedor Full-Stack &amp; Gestor de Projetos</title>
+
+    <!-- SEO & Schema Markup (Person) -->
+    <link rel="canonical" href="https://tarcisoferreiradev.tech/">
+    <meta name="author" content="Tarciso Ferreira">
+    <meta name="keywords" content="Tarciso Ferreira, Desenvolvedor Full-Stack, Gestor de Projetos, Web Developer, Software Engineer, Portfólio">
+    <meta property="og:title" content="Tarciso Ferreira — Desenvolvedor Full-Stack &amp; Gestor de Projetos">
+    <meta property="og:description" content="Portfólio oficial de Tarciso Ferreira. Desenvolvedor Full-Stack, Gestor de Projetos e Designer especializado em web apps, experiências imersivas e soluções digitais.">
+    <meta property="og:url" content="https://tarcisoferreiradev.tech/">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Tarciso Ferreira",
+      "url": "https://tarcisoferreiradev.tech/",
+      "jobTitle": "Desenvolvedor Full-Stack e Gestor de Projetos",
+      "sameAs": [
+        "https://github.com/tarxdev",
+        "https://www.linkedin.com/in/tarcisoferreiradev"
+      ]
+    }
+    </script>
+
+    <script>
+        (function () {
+            const isExplicit = localStorage.getItem('portfolio-theme-explicit') === 'true';
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = isExplicit && (savedTheme === 'dark' || savedTheme === 'light')
+                ? savedTheme
+                : (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="img/favicon.png">
 </head>
-<body class="bg-black page-transition">
-    <!-- Componente de bloqueio de UI (LCP Optimization) -->
-    <div id="preloader" class="fixed inset-0 bg-black z-50 flex justify-center items-center" role="alert" aria-busy="true">
+<body class="page-transition">
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-50 flex justify-center items-center" role="alert" aria-busy="true">
         <div class="preloader-container">
             <div id="preloader-title" class="preloader-title text-5xl sm:text-6xl font-black tracking-tighter">Tarciso Ferreira</div>
             <div id="preloader-underline" class="preloader-underline"></div>
         </div>
     </div>
 
-    <!-- WebGL Rendering Contexts -->
-    <canvas id="aurora-canvas" aria-hidden="true"></canvas>
-    <canvas id="fluid-canvas" aria-hidden="true"></canvas>
-
     <div id="main-content">
         <div class="content-wrapper pb-20">
             <!-- Overlay de navegação mobile -->
-            <div id="menu-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" aria-hidden="true"></div>
-            
+            <div id="menu-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" aria-hidden="true"></div>
+
             <header class="page-element px-4 sm:px-8 py-4 fixed top-0 left-0 w-full z-50">
-                <nav class="flex justify-between items-center" role="navigation" aria-label="Main Navigation">
-                    <a href="#" id="nav-brand" class="text-xl sm:text-2xl font-bold tracking-tighter z-50 cursor-pointer">Tarciso Ferreira</a>
-                    
-                    <div id="nav-right-container">
-                        <button id="hamburger-btn" class="md:hidden z-50 text-white w-8 h-8 flex flex-col justify-center items-center gap-[5px]" aria-label="Toggle Menu" aria-expanded="false">
-                            <span class="block w-6 h-0.5 bg-white"></span>
-                            <span class="block w-6 h-0.5 bg-white"></span>
-                            <span class="block w-6 h-0.5 bg-white"></span>
+                <nav class="site-nav max-w-7xl mx-auto w-full" role="navigation" aria-label="Navegação principal">
+                    <a href="#" id="nav-brand" class="nav-brand text-xl sm:text-2xl font-bold tracking-tighter z-50 cursor-pointer">Tarciso Ferreira</a>
+
+                    <div id="nav-right-container" class="flex items-center gap-3 sm:gap-6">
+                        <div id="desktop-nav-links">
+                            <a href="#projetos-destaque" class="nav-link-scroll" data-i18n="nav.projects">Projetos</a>
+                            <a href="#pesquisas" class="nav-link-scroll" data-i18n="nav.research">Pesquisas</a>
+                            <a href="#sobre" class="nav-link-scroll" data-i18n="nav.about">Sobre</a>
+                            <a href="#contato" class="nav-link-scroll" data-i18n="nav.contact">Contato</a>
+                        </div>
+
+                        <div class="relative inline-block text-left" id="lang-dropdown-container">
+                            <button id="lang-toggle-btn" type="button" class="gallery-pill-btn flex items-center justify-between gap-1 transition-all w-[78px] px-2.5 py-1.5 rounded-full cursor-pointer text-xs sm:text-sm font-semibold flex-shrink-0" aria-haspopup="true" aria-expanded="false" title="Selecionar idioma / Select language">
+                                <span id="current-lang-flag" class="text-base leading-none">🇧🇷</span>
+                                <span id="current-lang-code" class="uppercase">PT</span>
+                                <svg class="w-3.5 h-3.5 transition-transform duration-300" id="lang-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+
+                            <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 w-40 rounded-2xl p-1.5 transform origin-top-right scale-95 opacity-0 transition-all duration-300 ease-out z-[90] shadow-xl border border-subtle" style="background-color: var(--bg-surface-elevated);">
+                                <button type="button" class="lang-option w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-medium transition-colors hover:bg-neutral-900/5 dark:hover:bg-white/5 cursor-pointer" data-lang="pt">
+                                    <span class="text-base">🇧🇷</span>
+                                    <span>Português</span>
+                                </button>
+                                <button type="button" class="lang-option w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-medium transition-colors hover:bg-neutral-900/5 dark:hover:bg-white/5 cursor-pointer" data-lang="en">
+                                    <span class="text-base">🇺🇸</span>
+                                    <span>English</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Alternar para modo escuro" title="Alternar tema">
+                            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+                            </svg>
                         </button>
-                        
-                        <div id="desktop-nav-links" class="hidden md:flex items-center space-x-3 sm:space-x-6">
-                           <a href="#sobre" class="nav-link-scroll text-sm sm:text-base text-gray-300 hover:text-white transition-colors">Sobre</a>
-                           <a href="#projetos-destaque" class="nav-link-scroll text-sm sm:text-base text-gray-300 hover:text-white transition-colors">Projetos</a>
-                           <a href="#aplicativos" class="nav-link-scroll text-sm sm:text-base text-gray-300 hover:text-white transition-colors">Aplicativos</a>
-                           <a href="#contato" class="nav-link-scroll text-sm sm:text-base text-gray-300 hover:text-white transition-colors">Contato</a>
-                       </div>
+
+                        <button id="hamburger-btn" class="md:hidden z-50 w-8 h-8 flex flex-col justify-center items-center gap-[5px]" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+                            <span class="block w-6 h-0.5 hamburger-line"></span>
+                            <span class="block w-6 h-0.5 hamburger-line"></span>
+                            <span class="block w-6 h-0.5 hamburger-line"></span>
+                        </button>
                     </div>
                 </nav>
             </header>
-            
-            <div id="main-nav" class="fixed top-0 right-0 h-full w-full max-w-xs bg-slate-900/90 backdrop-blur-xl z-40 transform translate-x-full">
+
+            <!-- Drawer Mobile -->
+            <aside id="main-nav" class="fixed top-0 right-0 h-full w-full max-w-xs z-40 transform translate-x-full" aria-label="Menu mobile">
                 <div class="flex flex-col h-full w-full pt-24 px-8 space-y-2">
-                    <span class="px-4 pb-4 text-sm font-semibold text-gray-400 tracking-wider">MENU</span>
-                    <a href="#sobre" class="mobile-nav-link nav-link-scroll flex items-center gap-4 text-xl text-gray-200 hover:text-white p-4 rounded-lg hover:bg-white/10 transition-all duration-200"><span>Sobre</span></a>
-                    <a href="#projetos-destaque" class="mobile-nav-link nav-link-scroll flex items-center gap-4 text-xl text-gray-200 hover:text-white p-4 rounded-lg hover:bg-white/10 transition-all duration-200"><span>Projetos</span></a>
-                    <a href="#aplicativos" class="mobile-nav-link nav-link-scroll flex items-center gap-4 text-xl text-gray-200 hover:text-white p-4 rounded-lg hover:bg-white/10 transition-all duration-200"><span>Aplicativos</span></a>
-                    <a href="#contato" class="mobile-nav-link nav-link-scroll flex items-center gap-4 text-xl text-gray-200 hover:text-white p-4 rounded-lg hover:bg-white/10 transition-all duration-200"><span>Contato</span></a>
+                    <span class="px-4 pb-4 text-xs font-semibold tracking-widest uppercase drawer-label">Menu</span>
+                    <a href="#projetos-destaque" class="mobile-nav-link nav-link-scroll flex items-center gap-4 text-xl p-4 rounded-lg transition-all duration-200"><span>Projetos</span></a>
+                    <a href="#pesquisas" class="mobile-nav-link nav-link-scroll flex items-center gap-4 text-xl p-4 rounded-lg transition-all duration-200"><span>Pesquisas</span></a>
+                    <a href="#sobre" class="mobile-nav-link nav-link-scroll flex items-center gap-4 text-xl p-4 rounded-lg transition-all duration-200"><span>Sobre</span></a>
+                    <a href="#contato" class="mobile-nav-link nav-link-scroll flex items-center gap-4 text-xl p-4 rounded-lg transition-all duration-200"><span>Contato</span></a>
                 </div>
-            </div>
+            </aside>
 
             <main id="page-content">
-                <!-- State: Home View -->
+                <!-- View: Home -->
                 <div id="home-view" class="view-section transition-opacity duration-500">
                     <section id="home" class="flex flex-col justify-center px-4 sm:px-8 pt-32 pb-16 md:min-h-screen md:pt-10 md:pb-0">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center max-w-7xl mx-auto w-full">
                             <div class="text-center md:text-left">
-                                <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-none">
+                                <h1 class="hero-title text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-none" data-i18n="hero.title">
                                     TRANSFORMANDO IDEIAS EM REALIDADE DIGITAL.
                                 </h1>
                                 <div class="mt-12 flex justify-center md:justify-start">
-                                    <a href="#sobre" class="scroll-arrow" aria-label="Scroll down">
-                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                                    <a href="#sobre" class="scroll-arrow transition-colors" aria-label="Rolar para baixo">
+                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                                        </svg>
                                     </a>
                                 </div>
                             </div>
+
                             <div class="space-y-6 text-center md:text-left">
-                                 <div class="p-6 rounded-lg border border-blue-500/30 card-base">
-                                    <h2 class="text-xl sm:text-2xl font-bold">Olá! Eu sou Tarciso Ferreira.</h2>
-                                    <p class="mt-2 text-gray-300">Um desenvolvedor e designer apaixonado por criar experiências web interativas e memoráveis.</p>
-                                    <a href="#projetos-destaque" class="nav-link-scroll inline-block mt-6 font-bold group text-white">Veja os destaques <span class="inline-block transition-transform group-hover:translate-x-2">→</span></a>
+                                <div class="p-6 sm:p-8 rounded-2xl card-base">
+                                    <h2 class="hero-card-title text-xl sm:text-2xl font-bold" data-i18n="hero.greeting">Olá! Eu sou Tarciso Ferreira.</h2>
+                                    <p class="hero-card-text mt-3 leading-relaxed" data-i18n="hero.intro">Construo produtos web e mobile com foco em performance, arquitetura limpa e interfaces sob medida.</p>
+                                    <a href="#projetos-destaque" class="nav-link-scroll hero-card-link inline-flex items-center gap-2 mt-6 font-semibold group transition-colors">
+                                        <span data-i18n="hero.highlights">Veja os destaques</span>
+                                        <span class="inline-block transition-transform group-hover:translate-x-1.5" aria-hidden="true">→</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -87,46 +156,55 @@
 
                     <section id="sobre" class="py-16 sm:py-24 flex items-center justify-center reveal px-4 sm:px-8">
                         <div class="max-w-3xl text-center">
-                            <h2 class="text-3xl sm:text-4xl font-bold mb-4"><span class="text-gradient">Sobre Mim</span></h2>
-                            <p class="text-base sm:text-lg text-gray-300">Como um desenvolvedor focado em front-end, minha missão é transformar ideias complexas em realidade digital. Utilizo tecnologias como React, TypeScript e JavaScript moderno para construir interfaces interativas e memoráveis.</p>
-                            <p class="mt-4 text-base sm:text-lg text-gray-300">Também sou formado como Técnico em Nutrição e atuo no projeto de ação social Alimentando Fases, que realiza ações presenciais voltadas a pessoas de diferentes faixas etárias, unindo saúde, colaboração e impacto positivo na comunidade.</p>
-                            <p class="mt-4 text-base sm:text-lg text-gray-300">Além disso, trabalho em projetos desenvolvidos em parceria com a UNIFG e a Prefeitura de Jaboatão, contribuindo para iniciativas sociais e comunitárias.</p>
+                            <h2 class="text-3xl sm:text-4xl font-bold mb-6"><span class="text-gradient" data-i18n="section.about">Sobre Mim</span></h2>
+                            <p class="section-text-primary text-base sm:text-lg leading-relaxed" data-i18n="about.p1">Construo produtos digitais do design à entrega. Sou gestor de projetos, desenvolvedor full-stack e designer, e trabalho com React, TypeScript e React Native para tirar produto do papel: interface, sistema e publicação.</p>
+                            <p class="section-text-secondary mt-4 text-base sm:text-lg leading-relaxed" data-i18n="about.p2">Hoje lidero projetos na Horizon e desenvolvo produtos próprios, entre eles uma plataforma de delivery com três aplicações interligadas e um CRM com inteligência artificial. Também atuo em projetos em parceria com a UNIFG e a Prefeitura de Jaboatão dos Guararapes, em iniciativas sociais e comunitárias.</p>
+                            <p class="section-text-secondary mt-4 text-base sm:text-lg leading-relaxed" data-i18n="about.p3">Além disso, mantenho iniciativas de pesquisa na área de engenharia quântica, voltadas a falhas silenciosas em aplicações híbridas clássico-quânticas.</p>
                         </div>
                     </section>
-                    
+
                     <section id="projetos-destaque" class="py-16 sm:py-24 w-full reveal">
                         <div class="max-w-7xl mx-auto text-center px-4 sm:px-8">
-                            <h2 class="text-3xl sm:text-4xl font-bold mb-4"><span class="text-gradient">Projetos em Destaque</span></h2>
-                            <p class="text-gray-400 mb-12">Uma seleção dos meus principais trabalhos.</p>
+                            <h2 class="text-3xl sm:text-4xl font-bold mb-4"><span class="text-gradient" data-i18n="section.featuredProjects">Projetos em Destaque</span></h2>
+                            <p class="section-text-secondary mb-12" data-i18n="section.featuredProjectsSub">Uma seleção dos meus principais trabalhos.</p>
                             <div id="gallery-container-featured" class="card-grid mb-12" role="list"></div>
+
+                            <div class="flex justify-center">
+                                <a href="html/projetos.html" class="gradient-btn inline-flex items-center gap-2 font-semibold px-8 py-3.5 text-sm sm:text-base group">
+                                    <span data-i18n="btn.allProjects">Ver todos os projetos</span>
+                                    <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
                     </section>
 
                     <section id="aplicativos" class="py-16 sm:py-24 w-full reveal">
                         <div class="max-w-7xl mx-auto text-center px-4 sm:px-8">
-                            <h2 class="text-3xl sm:text-4xl font-bold mb-12"><span class="text-gradient">Aplicativos em Destaque</span></h2>
+                            <h2 class="text-3xl sm:text-4xl font-bold mb-12"><span class="text-gradient" data-i18n="section.featuredApps">Aplicativos em Destaque</span></h2>
                             <div id="gallery-container-apps-featured" class="card-grid apps-grid mb-12" role="list"></div>
                         </div>
                     </section>
 
                     <footer id="contato" class="py-16 sm:py-20 px-4 sm:px-8 text-center reveal">
-                        <h2 class="text-3xl sm:text-4xl font-bold mb-4"><span class="text-gradient">Entre em Contato</span></h2>
-                        <p class="text-gray-400 mb-8">Vamos conversar sobre ideias, projetos e novas oportunidades.</p>
-                        <div class="flex justify-center items-center gap-5" aria-label="Links de contato">
-                            <a href="https://www.instagram.com/tarxdev?utm_source=ig_web_button_share_sheet&amp;rpxt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="contact-social-link text-gray-300 hover:text-pink-400 transition-colors" aria-label="Instagram">
-                                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <h2 class="text-3xl sm:text-4xl font-bold mb-4"><span class="text-gradient" data-i18n="section.contact">Entre em Contato</span></h2>
+                        <p class="section-text-secondary mb-8" data-i18n="contact.text">Vamos conversar sobre ideias, projetos e novas oportunidades.</p>
+                        <div class="flex justify-center items-center gap-6" aria-label="Links de contato">
+                            <a href="https://www.instagram.com/tarxdev?utm_source=ig_web_button_share_sheet&amp;rpxt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="contact-social-link transition-colors" aria-label="Instagram">
+                                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                     <rect x="3" y="3" width="18" height="18" rx="5"></rect>
                                     <circle cx="12" cy="12" r="4"></circle>
                                     <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none"></circle>
                                 </svg>
                             </a>
-                            <a href="https://www.linkedin.com/in/tarcisoferreiradev" target="_blank" rel="noopener noreferrer" class="contact-social-link text-gray-300 hover:text-blue-400 transition-colors" aria-label="LinkedIn">
-                                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <a href="https://www.linkedin.com/in/tarcisoferreiradev" target="_blank" rel="noopener noreferrer" class="contact-social-link transition-colors" aria-label="LinkedIn">
+                                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path d="M6.5 8.5H3.2V20h3.3V8.5ZM4.85 3A1.95 1.95 0 1 0 4.85 6.9 1.95 1.95 0 0 0 4.85 3ZM20.8 13.4c0-3.46-1.84-5.07-4.3-5.07-1.98 0-2.86 1.1-3.35 1.87V8.5H9.85V20h3.3v-5.68c0-1.5.28-2.95 2.15-2.95 1.85 0 1.87 1.72 1.87 3.05V20h3.3l.33-6.6Z"></path>
                                 </svg>
                             </a>
-                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tarcisoferreira.dev@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-social-link text-gray-300 hover:text-emerald-400 transition-colors" aria-label="Enviar e-mail pelo Gmail">
-                                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tarcisoferreira.dev@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-social-link transition-colors" aria-label="Enviar e-mail pelo Gmail">
+                                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                     <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                                     <path d="m4 7 8 6 8-6"></path>
                                 </svg>
@@ -135,27 +213,31 @@
                     </footer>
                 </div>
 
-                <!-- State: Projects View -->
+                <!-- View: Projects Gallery -->
                 <div id="projects-view" class="view-section hidden opacity-0 transition-opacity duration-500 min-h-screen absolute inset-0 z-50 overflow-y-auto">
-                    <div id="gallery-header" class="fixed top-0 left-0 w-full z-[60] px-4 sm:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4 transition-all duration-300 border-b border-white/5 bg-black/60 backdrop-blur-xl">
-                        <button id="back-to-home-btn" class="flex items-center gap-2 text-white/80 hover:text-white transition-all group backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 hover:border-blue-500/50 w-full md:w-auto justify-center md:justify-start cursor-pointer">
-                            <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-                            <span class="font-bold tracking-wide">Voltar</span>
+                    <div id="gallery-header" class="px-4 sm:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <button id="back-to-home-btn" class="gallery-pill-btn flex items-center gap-2 transition-all group px-4 py-2 rounded-full w-full md:w-auto justify-center md:justify-start cursor-pointer">
+                            <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                            <span class="font-semibold tracking-wide">Voltar</span>
                         </button>
 
                         <div class="relative w-full max-w-md mx-auto">
-                            <input type="text" id="project-search-input" placeholder="Pesquisar projetos..." class="w-full bg-white/5 border border-white/10 rounded-full py-2 px-10 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all" aria-label="Search Projects">
-                            <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <input type="text" id="project-search-input" placeholder="Pesquisar projetos..." class="gallery-search-input w-full rounded-full py-2 px-10 transition-all" aria-label="Pesquisar projetos">
+                            <svg class="gallery-search-icon absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
                         </div>
 
                         <div class="relative w-full md:w-auto flex justify-center md:justify-end">
-                            <button id="filter-toggle-btn" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 hover:border-blue-500/50 w-full md:w-auto justify-center cursor-pointer" aria-haspopup="true" aria-expanded="false">
+                            <button id="filter-toggle-btn" class="gallery-pill-btn flex items-center gap-2 transition-colors px-4 py-2 rounded-full w-full md:w-auto justify-center cursor-pointer" aria-haspopup="true" aria-expanded="false">
                                 <span class="font-semibold">Categorias</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                                </svg>
                             </button>
-                            <div id="category-navigation-menu" class="hidden absolute right-0 top-full mt-4 w-64 bg-[#0f172a]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl p-2 transform origin-top-right transition-all duration-300 scale-95 opacity-0 z-[70]" role="menu">
+                            <div id="category-navigation-menu" class="hidden absolute right-0 top-full mt-4 w-64 rounded-2xl p-2 transform origin-top-right transition-all duration-300 scale-95 opacity-0 z-[70]" role="menu">
                                 <div class="flex flex-col gap-1" id="nav-menu-list"></div>
                             </div>
                         </div>
@@ -164,25 +246,27 @@
                     <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-20 md:pt-16 pb-20">
                         <div class="text-center mb-16">
                             <h2 class="text-4xl sm:text-6xl font-black tracking-tighter mb-4"><span class="text-gradient">Galeria Completa</span></h2>
-                            <p class="text-gray-400 text-lg">Explore todos os projetos organizados por categoria.</p>
+                            <p class="section-text-secondary text-lg">Explore todos os projetos organizados por categoria.</p>
                         </div>
                         <div id="full-portfolio-container" class="space-y-24"></div>
                     </div>
                 </div>
 
-                <!-- State: Special Projects View -->
+                <!-- View: Special Projects -->
                 <div id="special-projects-view" class="view-section hidden opacity-0 transition-opacity duration-500 pt-32 min-h-screen absolute inset-0 z-[55] overflow-y-auto">
                     <div class="max-w-7xl mx-auto px-4 sm:px-8">
                         <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
                             <div class="text-center md:text-left">
-                                <button id="back-to-projects-btn" class="flex items-center gap-2 text-purple-400 hover:text-white transition-colors mb-4 group px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 cursor-pointer">
-                                    <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                                <button id="back-to-projects-btn" class="flex items-center gap-2 text-red-500 hover:text-red-400 transition-colors mb-4 group px-4 py-2 rounded-full border border-red-500/30 bg-red-500/10 cursor-pointer">
+                                    <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                                    </svg>
                                     Voltar para Categorias
                                 </button>
-                                <h2 class="text-4xl sm:text-5xl font-black tracking-tighter text-purple-400 drop-shadow-lg">Projetos Especiais</h2>
+                                <h2 class="hero-title text-4xl sm:text-5xl font-black tracking-tighter">Projetos Especiais</h2>
                             </div>
-                            
-                            <div class="flex flex-wrap justify-center gap-2 md:gap-4" id="special-filters">
+
+                            <div class="flex flex-wrap justify-center gap-2 md:gap-3" id="special-filters">
                                 <button class="filter-btn active" data-subfilter="all">Todos</button>
                                 <button class="filter-btn" data-subfilter="natal">Natalino</button>
                                 <button class="filter-btn" data-subfilter="aniversario">Aniversário</button>
@@ -197,8 +281,8 @@
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="js/fluid-cursor.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="js/i18n.js" defer></script>
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
