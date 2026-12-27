@@ -160,8 +160,8 @@ function renderLanguageBadges(item, basePath = '') {
             if (info.lightFile && info.darkFile) {
                 return `
                     <div class="relative group/lang flex items-center justify-center cursor-pointer">
-                        <img src="${basePath}img/languages/${info.lightFile}" alt="${info.name}" class="w-4.5 h-4.5 sm:w-6 sm:h-6 object-contain ${info.extraClass} icon-light-version transition-all duration-300 ease-out group-hover/lang:scale-130 group-hover/lang:-translate-y-1" loading="lazy" decoding="async">
-                        <img src="${basePath}img/languages/${info.darkFile}" alt="${info.name}" class="w-4.5 h-4.5 sm:w-6 sm:h-6 object-contain ${info.extraClass} icon-dark-version transition-all duration-300 ease-out group-hover/lang:scale-130 group-hover/lang:-translate-y-1" loading="lazy" decoding="async">
+                        <img src="${basePath}img/languages/${info.lightFile}" alt="${info.name}" class="w-5 h-5 style="width: 20px; height: 20px;" sm:w-6 sm:h-6 object-contain ${info.extraClass} icon-light-version transition-all duration-300 ease-out group-hover/lang:scale-130 group-hover/lang:-translate-y-1" loading="lazy" decoding="async">
+                        <img src="${basePath}img/languages/${info.darkFile}" alt="${info.name}" class="w-5 h-5 style="width: 20px; height: 20px;" sm:w-6 sm:h-6 object-contain ${info.extraClass} icon-dark-version transition-all duration-300 ease-out group-hover/lang:scale-130 group-hover/lang:-translate-y-1" loading="lazy" decoding="async">
                         <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 pointer-events-none group-hover/lang:opacity-100 group-hover/lang:pointer-events-auto transition-all duration-300 transform translate-y-1 group-hover/lang:translate-y-0 text-[10px] font-bold text-white px-2 py-0.5 rounded-md bg-neutral-900/95 dark:bg-black/95 border border-[#5D8C4A]/60 shadow-xl whitespace-nowrap z-30">
                             ${info.name}
                         </span>
@@ -170,7 +170,7 @@ function renderLanguageBadges(item, basePath = '') {
             } else if (info.file) {
                 return `
                     <div class="relative group/lang flex items-center justify-center cursor-pointer">
-                        <img src="${basePath}img/languages/${info.file}" alt="${info.name}" class="w-4.5 h-4.5 sm:w-6 sm:h-6 object-contain ${info.extraClass} transition-all duration-300 ease-out group-hover/lang:scale-130 group-hover/lang:-translate-y-1" loading="lazy" decoding="async">
+                        <img src="${basePath}img/languages/${info.file}" alt="${info.name}" class="w-5 h-5 style="width: 20px; height: 20px;" sm:w-6 sm:h-6 object-contain ${info.extraClass} transition-all duration-300 ease-out group-hover/lang:scale-130 group-hover/lang:-translate-y-1" loading="lazy" decoding="async">
                         <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 pointer-events-none group-hover/lang:opacity-100 group-hover/lang:pointer-events-auto transition-all duration-300 transform translate-y-1 group-hover/lang:translate-y-0 text-[10px] font-bold text-white px-2 py-0.5 rounded-md bg-neutral-900/95 dark:bg-black/95 border border-[#5D8C4A]/60 shadow-xl whitespace-nowrap z-30">
                             ${info.name}
                         </span>
