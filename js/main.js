@@ -441,7 +441,7 @@ function createItemCardHTML(item, showBadge = false) {
     const imageUrl = item.image?.trim();
 
     const imageHTML = imageUrl
-        ? `<img src="${imageUrl}" alt="${isMobile ? 'Tela do aplicativo' : 'Imagem de'} ${item.title}" loading="lazy">`
+        ? `<img src="${imageUrl}" alt="${isMobile ? 'Tela do aplicativo' : 'Imagem de'} ${item.title}" loading="lazy" decoding="async">`
         : isMobile
             ? `
                 <div class="app-screenshot-placeholder">
@@ -453,7 +453,7 @@ function createItemCardHTML(item, showBadge = false) {
                     <small>Prévia em breve</small>
                 </div>
             `
-            : `<img src="https://placehold.co/600x400/141417/737373?text=${encodeURIComponent(item.title)}" alt="Imagem de ${item.title}" loading="lazy">`;
+            : `<img src="https://placehold.co/600x400/141417/737373?text=${encodeURIComponent(item.title)}" alt="Imagem de ${item.title}" loading="lazy" decoding="async">`;
 
     const catConfig = categoryConfig.find((category) => category.id === item.category);
     let glowClass = catConfig?.glowClass || 'card-glow-default';
